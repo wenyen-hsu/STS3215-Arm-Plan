@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>STS3215 機械手臂專案計劃書</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { color: #1a5276; border-bottom: 3px solid #1a5276; padding-bottom: 10px; }
+  h2 { color: #2874a6; margin-top: 2em; }
+  h3 { color: #1abc9c; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+  th { background: #f2f2f2; }
+  .note { background: #fff3cd; padding: 12px; border-left: 4px solid #ffc107; margin: 1em 0; }
+  .success { background: #d4edda; padding: 12px; border-left: 4px solid #28a745; }
+  ol, ul { padding-left: 1.5em; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>STS3215 機械手臂專案計劃書</h1>
+<p><strong>版本</strong>：Draft 1.0　｜　<strong>日期</strong>：2026-12-29　｜　<strong>狀態</strong>：規劃中</p>
+
+<div class="note">
+<strong>核心目標</strong>：以現有 UNO Q + XGO 擴展板 V1.0 為主控，搭配 6 顆飛特 STS3215 舵機，組裝一隻 SO-101 風格的 6 自由度單臂機械手臂。Ventuno Q 作為視覺輔助處理平台。
+</div>
+
+<h2>1. 專案概述（草稿）</h2>
+<ul>
+  <li><strong>機械結構</strong>：參考 SO-101 / LeRobot，6 顆 STS3215（5 關節 + 1 夾爪）</li>
+  <li><strong>主控</strong>：Arduino UNO Q + XGO 擴展板 V1.0（舵機即時控制）</li>
+  <li><strong>視覺輔助</strong>：Arduino Ventuno Q + Arduino 官方 USB Camera</li>
+  <li><strong>訓練方式</strong>：以仿真 RL 為主，後續可加入遙操作</li>
+  <li><strong>鏡頭</strong>：可裝在手臂末端（腕部）或固定第三視角，線拉回 Ventuno Q</li>
+</ul>
+
+<h2>2. 硬體清單</h2>
+<table>
+  <tr><th>項目</th><th>數量</th><th>規格 / 備註</th><th>狀態</th></tr>
+  <tr><td>Arduino UNO Q</td><td>1</td><td>主控（已有）</td><td>已有</td></tr>
+  <tr><td>XGO 擴展板 V1.0</td><td>1</td><td>舵機匯流排 + IMU（已有）</td><td>已有</td></tr>
+  <tr><td>Arduino Ventuno Q</td><td>1</td><td>視覺處理（已有）</td><td>已有</td></tr>
+  <tr><td>Arduino USB Camera</td><td>1</td><td>官方 UVC 鏡頭（已購買）</td><td>已購</td></tr>
+  <tr><td>飛特 ST-3215-C001</td><td>6</td><td>7.4V / 19kg·cm / 磁編碼</td><td>待購（先買 1 顆驗證）</td></tr>
+  <tr><td>可調電源 3-12V 5A</td><td>1</td><td>KJS-1509 或同級</td><td>待購</td></tr>
+  <tr><td>3D 列印結構件</td><td>1 套</td><td>參考 SO-101 STL</td><td>待設計 / 列印</td></tr>
+  <tr><td>USB-C Hub（PD 直通）</td><td>1</td><td>僅 UNO Q 需要；Ventuno Q 可免</td><td>視需要</td></tr>
+</table>
+
+<h2>3. 系統架構</h2>
+<pre>
+[Ventuno Q] ←── USB ── [Arduino USB Camera（裝在臂上或固定）]
+     │
+     │  網路（Wi-Fi / Ethernet）
+     │  傳送：目標座標、類別、指令（JSON）
+     ▼
+[UNO Q + XGO 擴展板] ── 半雙工匯流排 ── [6 × STS3215 舵機]
+</pre>
+
+<h2>4. 組裝方式（步驟草稿）</h2>
+
+<h3>Phase 1：單顆舵機驗證</h3>
+<ol>
+  <li>購買 1 顆 ST-3215-C001（7.4V）與可調電源。</li>
+  <li>電源先調到 <strong>7.2–7.4V</strong>，不接舵機先量電壓確認。</li>
+  <li><strong>接線注意（V1.0）</strong>：擴展板 U3/U4/U5 接頭的訊號與 GND 可能與新版相反，先用萬用表確認腳位。</li>
+  <li>只接 1 顆舵機，透過 UNO Q 測試：
+    <ul>
+      <li>能通訊、讀到 ID</li>
+      <li>能改 ID</li>
+      <li>能控制角度並讀回位置</li>
+    </ul>
+  </li>
+  <li>通過後再進入 Phase 2。</li>
+</ol>
+
+<h3>Phase 2：完整手臂組裝</h3>
+<ol>
+  <li>再購買 5 顆 STS3215，總共 6 顆。</li>
+  <li>逐顆設定唯一 ID（建議 1–6），並標記。</li>
+  <li>3D 列印或採購 SO-101 風格結構件。</li>
+  <li>依關節順序組裝：底座旋轉 → 肩部 → 手肘 → 手腕俯仰 → 手腕旋轉 → 夾爪。</li>
+  <li>舵機以 daisy-chain 串接後，插到 XGO 擴展板任一舵機接頭。</li>
+  <li>鏡頭固定：可先固定第三視角，或用 3D 支架裝在腕部，USB 線拉回 Ventuno Q。</li>
+  <li>上電測試全臂運動範圍與碰撞。</li>
+</ol>
+
+<h3>Phase 3：雙板整合</h3>
+<ol>
+  <li>Ventuno Q 接 Arduino USB Camera，確認 <code>/dev/video0</code> 可讀。</li>
+  <li>兩板連同一網路。</li>
+  <li>Ventuno Q 跑簡單視覺（顏色偵測 / 目標檢測），將結果以 JSON 傳給 UNO Q。</li>
+  <li>UNO Q 收到後轉換為舵機指令。</li>
+</ol>
+
+<h2>5. 重要注意事項</h2>
+<table>
+  <tr><th>項目</th><th>說明</th></tr>
+  <tr><td>電壓</td><td>STS3215-C001 建議 7.2–7.4V，勿直接接 8.4V 滿電電池</td></tr>
+  <tr><td>擴展板版本</td><td>V1.0 可用，但接頭線序需萬用表確認</td></tr>
+  <tr><td>鏡頭位置</td><td>可裝在手臂上，線拉回 Ventuno Q；單鏡頭即可開始</td></tr>
+  <tr><td>電流</td><td>單顆測試 5A 足夠；6 顆同時大負載時注意總電流</td></tr>
+  <tr><td>熱插拔</td><td>改 ID 或接線時務必先斷電</td></tr>
+</table>
+
+<h2>6. 目前狀態與下一步</h2>
+<div class="success">
+<ul>
+  <li>✅ 路線已確認：XGO 主控 + Ventuno Q 視覺輔助</li>
+  <li>✅ Arduino USB Camera 已購買</li>
+  <li>⬜ 購買 1 顆 STS3215 + 可調電源</li>
+  <li>⬜ 單顆驗證通訊與控制</li>
+  <li>⬜ 設計 / 列印結構件</li>
+  <li>⬜ 整合視覺傳輸</li>
+</ul>
+</div>
+
+<p><strong>下一步行動</strong>：先下單 1 顆 ST-3215-C001 與可調電源，收到後進行單顆測試。</p>
+
+<hr>
+<p style="font-size:0.9em;color:#666;">本計劃書為草稿，將隨測試結果持續更新。檔案位置：STS3215_Arm_Plan.md / 本 HTML。</p>
+
+</body>
+</html>
