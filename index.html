@@ -31,7 +31,7 @@
   <li><strong>機械結構</strong>：參考 SO-101 / LeRobot，6 顆 STS3215（5 關節 + 1 夾爪）</li>
   <li><strong>主控</strong>：Arduino UNO Q + XGO 擴展板 V1.0（舵機即時控制）</li>
   <li><strong>視覺輔助</strong>：Arduino Ventuno Q + Arduino 官方 USB Camera</li>
-  <li><strong>訓練方式</strong>：以仿真 RL 為主，後續可加入遙操作</li>
+  <li><strong>訓練方式</strong>：以仿真 RL 為主，後續可加入遠操作</li>
   <li><strong>鏡頭</strong>：可裝在手臂末端（腕部）或固定第三視角，線拉回 Ventuno Q</li>
 </ul>
 
@@ -43,9 +43,8 @@
   <tr><td>Arduino Ventuno Q</td><td>1</td><td>視覺處理（已有）</td><td>已有</td></tr>
   <tr><td>Arduino USB Camera</td><td>1</td><td>官方 UVC 鏡頭（已購買）</td><td>已購</td></tr>
   <tr><td>飛特 ST-3215-C001</td><td>6</td><td>7.4V / 19kg·cm / 磁編碼</td><td>待購（先買 1 顆驗證）</td></tr>
-  <tr><td>可調電源 3-12V 5A</td><td>1</td><td>KJS-1509 或同級</td><td>待購</td></tr>
+  <tr><td>可調電源 3-12V 20A</td><td>1</td><td>帶數顯 + 轉換頭（建議）</td><td>待購</td></tr>
   <tr><td>3D 列印結構件</td><td>1 套</td><td>參考 SO-101 STL</td><td>待設計 / 列印</td></tr>
-  <tr><td>USB-C Hub（PD 直通）</td><td>1</td><td>僅 UNO Q 需要；Ventuno Q 可免</td><td>視需要</td></tr>
 </table>
 
 <h2>3. 系統架構</h2>
@@ -62,7 +61,7 @@
 
 <h3>Phase 1：單顆舵機驗證</h3>
 <ol>
-  <li>購買 1 顆 ST-3215-C001（7.4V）與可調電源。</li>
+  <li>購買 1 顆 ST-3215-C001（7.4V）與 20A 可調電源。</li>
   <li>電源先調到 <strong>7.2–7.4V</strong>，不接舵機先量電壓確認。</li>
   <li><strong>接線注意（V1.0）</strong>：擴展板 U3/U4/U5 接頭的訊號與 GND 可能與新版相反，先用萬用表確認腳位。</li>
   <li>只接 1 顆舵機，透過 UNO Q 測試：
@@ -98,9 +97,9 @@
 <table>
   <tr><th>項目</th><th>說明</th></tr>
   <tr><td>電壓</td><td>STS3215-C001 建議 7.2–7.4V，勿直接接 8.4V 滿電電池</td></tr>
+  <tr><td>電源</td><td>建議 3-12V 20A 可調電源，以應對 6 顆同時大負載（堵轉可達約 15A）</td></tr>
   <tr><td>擴展板版本</td><td>V1.0 可用，但接頭線序需萬用表確認</td></tr>
   <tr><td>鏡頭位置</td><td>可裝在手臂上，線拉回 Ventuno Q；單鏡頭即可開始</td></tr>
-  <tr><td>電流</td><td>單顆測試 5A 足夠；6 顆同時大負載時注意總電流</td></tr>
   <tr><td>熱插拔</td><td>改 ID 或接線時務必先斷電</td></tr>
 </table>
 
@@ -109,17 +108,17 @@
 <ul>
   <li>✅ 路線已確認：XGO 主控 + Ventuno Q 視覺輔助</li>
   <li>✅ Arduino USB Camera 已購買</li>
-  <li>⬜ 購買 1 顆 STS3215 + 可調電源</li>
+  <li>⬜ 購買 1 顆 STS3215 + 20A 可調電源</li>
   <li>⬜ 單顆驗證通訊與控制</li>
   <li>⬜ 設計 / 列印結構件</li>
   <li>⬜ 整合視覺傳輸</li>
 </ul>
 </div>
 
-<p><strong>下一步行動</strong>：先下單 1 顆 ST-3215-C001 與可調電源，收到後進行單顆測試。</p>
+<p><strong>下一步行動</strong>：先下單 1 顆 ST-3215-C001 與 20A 可調電源，收到後進行單顆測試。</p>
 
 <hr>
-<p style="font-size:0.9em;color:#666;">本計劃書為草稿，將隨測試結果持續更新。檔案位置：STS3215_Arm_Plan.md / 本 HTML。</p>
+<p style="font-size:0.9em;color:#666;">本計劃書為草稿，將隨測試結果持續更新。</p>
 
 </body>
 </html>
